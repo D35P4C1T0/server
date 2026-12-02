@@ -347,6 +347,16 @@ public class GalaxyAuthService : ModService
         _monitor = monitor;
         _helper = helper;
 
+        if (
+            !SteamAuthConfigured
+            && AccessTools.DeclaredMethod(typeof(SteamHelper), nameof(SteamHelper.Initialize))
+                == null
+        )
+        {
+            _monitor.Log("Steam helper is unavailable; using direct IP connections", LogLevel.Info);
+            return;
+        }
+
         var galaxyAuthServiceType = typeof(GalaxyAuthService);
 
         // Subscribe to Steam ID assignment event to create lobby at the right time
